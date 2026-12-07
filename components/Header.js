@@ -12,6 +12,7 @@ const NAV = [
   { href: '/news', label: 'News' },
   { href: '/gallery', label: 'Gallery' },
   { href: '/library', label: 'Library' },
+  { href: '/software', label: 'Software' },
   { href: '/business-hub', label: 'Business Hub' },
   { href: '/lecturers', label: 'Lecturers' },
   { href: '/talk-to-someone', label: 'Talk to Someone' },

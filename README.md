@@ -17,6 +17,7 @@ no separate login — content managed entirely through `admin-gesa-app`.
 | News page            | `announcements`                                        |
 | Gallery              | `galleryPhotos` *(new — manage in admin: Site: Gallery)* |
 | Library (materials & past questions) | `learningMaterials`, `pastQuestions` — same data the mobile app uses |
+| Software & Tools (`/software`) | `software` — same collection the mobile app and admin (Software & Tools) use |
 | About text / tagline / contact info | `siteContent/home` *(new — manage in admin: Site: Content)* |
 | Privacy policy (`/privacy`) | static page — edit `app/privacy/page.js`; linked from the footer and used as the store listings' privacy URL |
 | Footer "Important Links" | `siteLinks` collection — `{ label, url, order }`, any number of them, admin: Site: Links *(new)* |
