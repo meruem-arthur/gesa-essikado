@@ -1,7 +1,7 @@
 'use client'
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
-import { getEvents } from '../lib/queries'
+import { getAllEvents } from '../lib/queries'
 import { SectionLabel, CoordinateTag } from './Geo'
 import EventFlyer from './EventFlyer'
 
@@ -9,9 +9,9 @@ export default function EventsList() {
   const [events, setEvents] = useState(null)
 
   useEffect(() => {
-    getEvents().then(list => {
+    getAllEvents().then(list => {
       const now = new Date()
-      setEvents(list.filter(e => e.date?.toDate ? e.date.toDate() >= now : true).slice(0, 3))
+      setEvents(list.filter(e => e.date?.toDate ? e.date.toDate() >= now : true).sort((a, b) => !a.date - !b.date).slice(0, 3))
     }).catch(() => setEvents([]))
   }, [])
 
@@ -44,7 +44,7 @@ export default function EventsList() {
                   {ev.title}
                 </p>
                 <CoordinateTag className="block mb-3 text-muted">
-                  {ev.date?.toDate ? ev.date.toDate().toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : ''}
+                  {ev.date?.toDate ? ev.date.toDate().toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : 'Date TBA'}
                   {ev.location ? ` · ${ev.location}` : ''}
                 </CoordinateTag>
                 {ev.description && <p className="text-sm text-muted leading-relaxed">{ev.description}</p>}

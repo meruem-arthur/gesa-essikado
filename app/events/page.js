@@ -8,7 +8,7 @@ import EventFlyer from '../../components/EventFlyer'
 function formatDate(ev) {
   return ev.date?.toDate
     ? ev.date.toDate().toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
-    : ''
+    : 'Date TBA'
 }
 
 function EventCard({ ev, idx, past }) {
@@ -45,7 +45,7 @@ export default function EventsPage() {
     const now = new Date()
     upcoming = events
       .filter(e => (e.date?.toDate ? e.date.toDate() >= now : true))
-      .sort((a, b) => (a.date?.toDate?.() || 0) - (b.date?.toDate?.() || 0))
+      .sort((a, b) => (a.date?.toDate?.().getTime() ?? Number.MAX_SAFE_INTEGER) - (b.date?.toDate?.().getTime() ?? Number.MAX_SAFE_INTEGER))
     past = events
       .filter(e => (e.date?.toDate ? e.date.toDate() < now : false))
       .sort((a, b) => (b.date?.toDate?.() || 0) - (a.date?.toDate?.() || 0))
